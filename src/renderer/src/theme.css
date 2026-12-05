@@ -1,0 +1,228 @@
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #0a0b0e;
+  --canvas: #0b0c10;
+  --panel: #111216;
+  --panel-2: #17191f;
+  --panel-3: #1e2129;
+  --text: #eef0f4;
+  --text-2: #a9adb8;
+  --text-3: #717783;
+  --line: rgba(255, 255, 255, 0.075);
+  --line-strong: rgba(255, 255, 255, 0.14);
+  --accent: #ff5c1a;
+  --accent-soft: rgba(255, 92, 26, 0.13);
+  --teal: #2dd4bf;
+  --teal-soft: rgba(45, 212, 191, 0.12);
+  --gold: #f5c542;
+  --danger: #fb7185;
+  --radius: 12px;
+  --radius-lg: 16px;
+  --space-surface: var(--panel);
+  --space-surface-alt: var(--panel-2);
+  --space-muted: var(--text-3);
+  --space-border: var(--line);
+  --space-accent: var(--accent);
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    margin: 0;
+    height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family:
+      ui-sans-serif, system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB",
+      "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    overflow: hidden;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: default;
+  }
+
+  ::selection {
+    background: rgba(255, 92, 26, 0.32);
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #343841 transparent;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border: 2px solid transparent;
+    border-radius: 99px;
+    background: #343841;
+    background-clip: padding-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #474c58;
+    background-clip: padding-box;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgba(255, 92, 26, 0.7);
+    outline-offset: 2px;
+  }
+}
+
+.hatch-space-root,
+.aureel-root {
+  height: 100%;
+}
+
+.node-card {
+  background: linear-gradient(180deg, #1a1c22 0%, #15171c 100%);
+  border: 1px solid var(--line);
+  box-shadow:
+    0 14px 34px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.035);
+  transition:
+    border-color 140ms ease,
+    box-shadow 140ms ease;
+  will-change: transform;
+}
+
+.node-card::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: -1px;
+  height: 2px;
+  border-radius: 0 0 2px 2px;
+  background: linear-gradient(90deg, transparent, var(--node-color), transparent);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.node-card:hover {
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 18px 44px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.node-card-selected {
+  border-color: var(--accent) !important;
+  box-shadow:
+    0 0 0 3px rgba(255, 92, 26, 0.18),
+    0 20px 48px rgba(0, 0, 0, 0.52) !important;
+}
+
+.node-card-copy {
+  display: -webkit-box;
+  min-height: 54px;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.node-port {
+  position: absolute;
+  top: 54px;
+  z-index: 2;
+  display: inline-flex;
+  width: 24px;
+  height: 24px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  opacity: 0.55;
+  transform: translateY(-50%);
+  transition:
+    opacity 120ms ease,
+    transform 120ms ease,
+    background 120ms ease;
+}
+
+.node-port-out {
+  right: -12px;
+  border: 2px solid var(--canvas);
+  background: var(--teal);
+  color: #06231e;
+}
+
+.node-port-in {
+  left: -12px;
+  border: 2px solid rgba(45, 212, 191, 0.65);
+  background: var(--panel-2);
+  color: var(--teal);
+}
+
+.node-card:hover .node-port,
+.node-card-selected .node-port {
+  opacity: 1;
+}
+
+.node-port:hover {
+  transform: translateY(-50%) scale(1.08);
+}
+
+.node-port-pending {
+  border-color: var(--canvas);
+  background: var(--accent);
+  color: #fff;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
